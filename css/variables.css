@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Saigoner Bistro — Design Tokens & Variables
+   Preserves 100% of the brand color palette matched to logo (#b52025)
+   ========================================================================== */
+
+:root {
+    /* Brand Color Palette (Locked) */
+    --sb-bg: #ffebcc;
+    --sb-bg-soft: #fff5e6;
+    --sb-bg-elevated: #fffbf4;
+    --sb-tertiary: #ffdda6;
+    --sb-primary: #b52025;
+    --sb-primary-dark: #8e171b;
+    --sb-primary-soft: rgba(181, 32, 37, 0.08);
+    --sb-primary-soft-dark: rgba(181, 32, 37, 0.34);
+    --sb-secondary: #3a312e;
+    --sb-dark-deep: #2a211e;
+    --sb-ink: #373737;
+    --sb-ink-muted: #62534d;
+    --sb-gold: #b88940;
+    --sb-gold-soft: rgba(184, 137, 64, 0.34);
+    --sb-gold-hairline: rgba(184, 137, 64, 0.28);
+
+    /* Surface & Hairline Tokens */
+    --sb-border: rgba(58, 49, 46, 0.12);
+    --sb-border-crimson: rgba(181, 32, 37, 0.24);
+    --sb-hairline: rgba(58, 49, 46, 0.09);
+    --sb-hairline-light: rgba(255, 235, 204, 0.12);
+    --sb-text-on-dark: rgba(255, 235, 204, 0.86);
+    --sb-text-on-dark-muted: rgba(255, 235, 204, 0.72);
+    --sb-surface-on-dark: rgba(255, 235, 204, 0.055);
+    --sb-surface-on-dark-hover: rgba(255, 235, 204, 0.095);
+
+    /* Typography — Strictly 2 Fonts: Lora (Display/Serif) + Be Vietnam Pro (Body/UI) */
+    --sb-font-display: 'Lora', Georgia, 'Times New Roman', serif;
+    --sb-font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+    --sb-font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Responsive Type Scale */
+    --sb-fs-hero: clamp(2.35rem, 4.1vw, 3.65rem);
+    --sb-fs-page-hero: clamp(2.25rem, 3.8vw, 3.35rem);
+    --sb-fs-h2: clamp(1.75rem, 2.7vw, 2.45rem);
+    --sb-fs-h3: clamp(1.4rem, 1.9vw, 1.8rem);
+    --sb-fs-h4: clamp(1.2rem, 1.45vw, 1.4rem);
+    --sb-fs-cta: clamp(1.55rem, 2.3vw, 2.1rem);
+    --sb-fs-lead: clamp(0.98rem, 1.1vw, 1.06rem);
+    --sb-fs-body: 0.95rem;
+    --sb-fs-small: 0.86rem;
+    --sb-fs-eyebrow: 0.72rem;
+
+    /* Line Heights */
+    --sb-lh-display: 1.14;
+    --sb-lh-heading: 1.22;
+    --sb-lh-body: 1.68;
+    --sb-lh-relaxed: 1.74;
+
+    /* Layout Rhythm & Spacing */
+    --sb-section-py: 4.5rem;
+    --sb-section-py-tablet: 3.5rem;
+    --sb-section-py-mobile: 2.75rem;
+
+    /* Radii & Elevation */
+    --sb-radius-sm: 0.6rem;
+    --sb-radius-md: 1rem;
+    --sb-radius-lg: 1.4rem;
+    --sb-shadow-soft: 0 10px 28px rgba(42, 33, 30, 0.06);
+    --sb-shadow-card: 0 18px 42px rgba(42, 33, 30, 0.11);
+    --sb-shadow-nav: 0 8px 24px rgba(42, 33, 30, 0.07);
+
+    /* Motion */
+    --sb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --sb-duration-fast: 0.22s;
+    --sb-duration-med: 0.36s;
+    --sb-duration-slow: 0.62s;
+}
+

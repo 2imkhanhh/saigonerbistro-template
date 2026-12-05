@@ -1,0 +1,814 @@
+/* ==========================================================================
+   Saigoner Bistro — Global Styles, Typography & Shared Components
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    background-color: var(--sb-bg);
+    color: var(--sb-secondary);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-fs-body);
+    line-height: var(--sb-lh-body);
+    letter-spacing: 0.004em;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1160px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1260px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Typography Hierarchy
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5 {
+    font-family: var(--sb-font-serif);
+    font-weight: 600;
+    color: var(--sb-secondary);
+    letter-spacing: -0.015em;
+    line-height: var(--sb-lh-heading);
+    font-variant-numeric: lining-nums;
+}
+
+.font-serif,
+.font-display {
+    font-family: var(--sb-font-serif);
+    letter-spacing: -0.012em;
+    font-variant-numeric: lining-nums;
+}
+
+.h2, h2 {
+    font-size: var(--sb-fs-h2);
+}
+
+.h3, h3 {
+    font-size: var(--sb-fs-h3);
+}
+
+.h4, h4 {
+    font-size: var(--sb-fs-h4);
+}
+
+.sb-section-title {
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-fs-h2);
+    font-weight: 600;
+    line-height: var(--sb-lh-display);
+    letter-spacing: -0.018em;
+    font-variant-numeric: lining-nums;
+}
+
+.sb-cta-title {
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-fs-cta);
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.014em;
+    font-variant-numeric: lining-nums;
+}
+
+.lead {
+    font-size: var(--sb-fs-lead);
+    line-height: var(--sb-lh-relaxed);
+    font-weight: 400;
+}
+
+.sb-text-crimson {
+    color: var(--sb-primary) !important;
+}
+
+.sb-text-gold {
+    color: var(--sb-gold) !important;
+}
+
+.sb-text-muted {
+    color: var(--sb-ink-muted);
+}
+
+.sb-text-dark-body {
+    color: var(--sb-text-on-dark);
+}
+
+.sb-text-dark-muted {
+    color: var(--sb-text-on-dark-muted);
+}
+
+.sb-measure-sm {
+    max-width: 520px;
+}
+
+.sb-measure-md {
+    max-width: 600px;
+}
+
+.sb-measure-lg {
+    max-width: 700px;
+}
+
+.sb-section-header {
+    max-width: 600px;
+}
+
+a {
+    color: var(--sb-secondary);
+    transition: color var(--sb-duration-fast) ease,
+                background-color var(--sb-duration-fast) ease,
+                border-color var(--sb-duration-fast) ease,
+                transform var(--sb-duration-fast) var(--sb-ease-out);
+}
+
+/* Editorial Eyebrow / Restaurant Sub-label */
+.sb-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sb-primary);
+    line-height: 1.2;
+}
+
+.sb-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background-color: var(--sb-gold);
+    flex-shrink: 0;
+}
+
+.sb-eyebrow--center::after {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background-color: var(--sb-gold);
+    flex-shrink: 0;
+}
+
+.sb-eyebrow--light {
+    color: var(--sb-tertiary);
+}
+
+.sb-eyebrow--light::before,
+.sb-eyebrow--light::after {
+    background-color: var(--sb-gold);
+}
+
+/* Drop-cap heritage letter */
+.sb-dropcap::first-letter {
+    float: left;
+    font-family: var(--sb-font-display);
+    font-size: 3.35rem;
+    line-height: 0.84;
+    padding-right: 0.55rem;
+    padding-top: 0.16rem;
+    color: var(--sb-primary);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Subtle Indochine Textures & Dividers
+   -------------------------------------------------------------------------- */
+.sb-pattern-tile {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b88940' stroke-opacity='0.06' stroke-width='1'%3E%3Crect x='2' y='2' width='60' height='60'/%3E%3Ccircle cx='32' cy='32' r='18'/%3E%3Cpath d='M32 2v60M2 32h60M14 14l36 36M50 14L14 50' stroke-opacity='0.032'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+}
+
+.sb-pattern-dark {
+    background-color: var(--sb-dark-deep);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffebcc' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M36 4L68 36L36 68L4 36Z'/%3E%3Ccircle cx='36' cy='36' r='12'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 72px 72px;
+}
+
+.sb-divider {
+    width: 52px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sb-primary), var(--sb-gold));
+    border-radius: 999px;
+}
+
+.sb-hairline-top {
+    border-top: 1px solid var(--sb-hairline);
+}
+
+.sb-hairline-bottom {
+    border-bottom: 1px solid var(--sb-hairline);
+}
+
+.sb-hairline-top-light {
+    border-top: 1px solid var(--sb-hairline-light);
+}
+
+/* --------------------------------------------------------------------------
+   Section Surfaces & Editorial Cards
+   -------------------------------------------------------------------------- */
+.sb-section {
+    padding: var(--sb-section-py) 0;
+}
+
+.sb-section-alt {
+    background-color: var(--sb-tertiary);
+}
+
+.sb-section-soft {
+    background-color: var(--sb-bg-soft);
+}
+
+.sb-section-dark {
+    color: var(--sb-bg);
+}
+
+.sb-section-dark h1,
+.sb-section-dark h2,
+.sb-section-dark h3,
+.sb-section-dark h4,
+.sb-section-dark h5,
+.sb-section-dark h6 {
+    color: var(--sb-bg);
+}
+
+/* Editorial Bistro Paper Panel */
+.sb-menu-frame {
+    position: relative;
+    background-color: var(--sb-bg-soft);
+    border: 1px solid var(--sb-hairline);
+    border-radius: var(--sb-radius-md);
+    padding: 2rem 2.15rem;
+    box-shadow: var(--sb-shadow-soft);
+}
+
+.sb-section-soft .sb-menu-frame {
+    background-color: var(--sb-bg-elevated);
+}
+
+.sb-card {
+    background-color: var(--sb-bg-soft);
+    border: 1px solid var(--sb-hairline);
+    border-radius: var(--sb-radius-md);
+    box-shadow: var(--sb-shadow-soft);
+    transition: transform var(--sb-duration-med) var(--sb-ease-out),
+                box-shadow var(--sb-duration-med) var(--sb-ease-out);
+}
+
+.sb-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sb-shadow-card);
+}
+
+/* --------------------------------------------------------------------------
+   Navbar & Mobile Offcanvas
+   -------------------------------------------------------------------------- */
+.sb-navbar {
+    background-color: rgba(255, 235, 204, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.sb-navbar.is-scrolled {
+    background-color: rgba(255, 235, 204, 0.97);
+    border-bottom-color: var(--sb-hairline);
+    box-shadow: var(--sb-shadow-nav);
+}
+
+.sb-brand-logo {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+}
+
+.sb-nav-link {
+    position: relative;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--sb-secondary) !important;
+    padding: 0.45rem 1rem !important;
+}
+
+.sb-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.18rem;
+    height: 1.5px;
+    background-color: var(--sb-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.26s var(--sb-ease-out);
+}
+
+.sb-nav-link:hover::after,
+.sb-nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.sb-nav-link.active {
+    color: var(--sb-primary) !important;
+}
+
+.sb-navbar-toggler-icon {
+    color: var(--sb-secondary);
+}
+
+.sb-offcanvas {
+    background-color: var(--sb-bg);
+    color: var(--sb-secondary);
+}
+
+.sb-offcanvas-logo {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
+
+.sb-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sb-primary);
+    background-color: var(--sb-primary-soft);
+    border: 0;
+    text-decoration: none;
+}
+
+.sb-social-btn:hover {
+    background-color: var(--sb-primary);
+    color: var(--sb-bg);
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn,
+.btn:hover,
+.btn:focus,
+.btn:active,
+.sb-social-btn,
+.sb-carousel-arrow {
+    box-shadow: none !important;
+}
+
+.btn-sb-primary,
+.btn-sb-coral,
+.btn-sb-outline,
+.btn-sb-outline-light {
+    border-radius: 999px;
+    padding: 0.72rem 1.75rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: background-color var(--sb-duration-fast) ease,
+                border-color var(--sb-duration-fast) ease,
+                color var(--sb-duration-fast) ease,
+                transform var(--sb-duration-fast) var(--sb-ease-out);
+}
+
+.btn-lg.btn-sb-primary,
+.btn-lg.btn-sb-coral,
+.btn-lg.btn-sb-outline,
+.btn-lg.btn-sb-outline-light {
+    padding: 0.82rem 2rem;
+    font-size: 0.92rem;
+}
+
+.btn-sm.btn-sb-coral {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+}
+
+.btn-sb-primary {
+    background-color: var(--sb-secondary);
+    color: var(--sb-bg);
+    border: 1px solid var(--sb-secondary);
+}
+
+.btn-sb-primary:hover,
+.btn-sb-primary:focus {
+    background-color: var(--sb-primary);
+    border-color: var(--sb-primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-sb-coral {
+    background-color: var(--sb-primary);
+    color: #fff;
+    border: 1px solid var(--sb-primary);
+}
+
+.btn-sb-coral:hover,
+.btn-sb-coral:focus {
+    background-color: var(--sb-primary-dark);
+    border-color: var(--sb-primary-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-sb-outline {
+    background-color: transparent;
+    color: var(--sb-secondary);
+    border: 1px solid rgba(58, 49, 46, 0.34);
+}
+
+.btn-sb-outline:hover,
+.btn-sb-outline:focus {
+    background-color: var(--sb-primary);
+    border-color: var(--sb-primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-sb-outline-light {
+    background-color: transparent;
+    color: var(--sb-bg);
+    border: 1px solid rgba(255, 235, 204, 0.52);
+}
+
+.btn-sb-outline-light:hover,
+.btn-sb-outline-light:focus {
+    background-color: var(--sb-bg);
+    border-color: var(--sb-bg);
+    color: var(--sb-secondary);
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Shared Page Hero Banner (Menu, Take Away, Contact)
+   -------------------------------------------------------------------------- */
+.sb-page-hero {
+    position: relative;
+    min-height: 44vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--sb-dark-deep);
+}
+
+.sb-page-hero--tall {
+    min-height: 48vh;
+}
+
+.sb-page-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.36;
+    transform: scale(1.02);
+}
+
+.sb-page-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(42, 33, 30, 0.58) 0%, rgba(42, 33, 30, 0.88) 100%);
+}
+
+.sb-page-hero-content {
+    position: relative;
+    z-index: 2;
+    color: var(--sb-bg);
+    padding: 4.25rem 0;
+}
+
+.sb-page-hero-content h1 {
+    color: var(--sb-bg);
+    font-size: var(--sb-fs-page-hero);
+    line-height: var(--sb-lh-display);
+    font-family: var(--sb-font-display);
+    font-weight: 600;
+}
+
+.sb-page-hero-subtitle {
+    color: rgba(255, 235, 204, 0.88);
+    max-width: 600px;
+}
+
+/* --------------------------------------------------------------------------
+   Photo Tiles & Lightbox
+   -------------------------------------------------------------------------- */
+.sb-photo-tile {
+    position: relative;
+    border-radius: var(--sb-radius-md);
+    overflow: hidden;
+    background-color: var(--sb-tertiary);
+    border: 1px solid var(--sb-hairline);
+    box-shadow: var(--sb-shadow-soft);
+    cursor: pointer;
+}
+
+.sb-photo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--sb-duration-slow) var(--sb-ease-out);
+}
+
+.sb-photo-tile:hover img {
+    transform: scale(1.045);
+}
+
+.sb-photo-tile-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(42, 33, 30, 0.72), transparent 55%);
+    opacity: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 1rem 1.1rem;
+    color: var(--sb-bg);
+    transition: opacity 0.28s ease;
+}
+
+.sb-photo-tile:hover .sb-photo-tile-overlay {
+    opacity: 1;
+}
+
+/* Lightbox Controls */
+.sb-lightbox-close,
+.sb-lightbox-nav {
+    border: 0;
+    background-color: rgba(42, 33, 30, 0.88);
+    color: #fff;
+    transition: background-color var(--sb-duration-fast) ease, transform var(--sb-duration-fast) ease;
+}
+
+.sb-lightbox-close {
+    width: 42px;
+    height: 42px;
+}
+
+.sb-lightbox-nav {
+    width: 44px;
+    height: 44px;
+}
+
+.sb-lightbox-close:hover,
+.sb-lightbox-nav:hover {
+    background-color: var(--sb-primary);
+    color: #fff;
+}
+
+.sb-lightbox-img {
+    max-height: 85vh;
+    object-fit: contain;
+    background-color: var(--sb-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Footer — Warm Saigoner Cream (Contrasts with Dark Reservation Banner)
+   -------------------------------------------------------------------------- */
+.sb-footer {
+    background-color: var(--sb-bg);
+    color: var(--sb-secondary);
+    border-top: 1px solid var(--sb-hairline);
+}
+
+.sb-footer-main {
+    padding: 3rem 0 2.25rem;
+}
+
+.sb-footer-brand {
+    display: flex;
+    align-items: center;
+}
+
+.sb-footer-logo-img {
+    height: 118px;
+    width: auto;
+    display: block;
+}
+
+.sb-footer-heading {
+    font-family: var(--sb-font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--sb-primary);
+}
+
+.sb-footer-nav {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+}
+
+.sb-footer-nav a {
+    display: inline-block;
+    color: var(--sb-secondary);
+    text-decoration: none;
+}
+
+.sb-footer-nav a:hover {
+    color: var(--sb-primary);
+}
+
+.sb-footer-contact {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+}
+
+.sb-footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--sb-secondary);
+    line-height: 1.5;
+}
+
+.sb-footer-icon {
+    color: var(--sb-primary);
+    font-size: 0.95rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+}
+
+.sb-footer-hours {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sb-footer-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.sb-footer-day {
+    color: var(--sb-secondary);
+}
+
+.sb-footer-time {
+    color: var(--sb-secondary);
+    font-weight: 500;
+}
+
+@media (min-width: 992px) {
+    .sb-footer-address-line {
+        white-space: nowrap;
+    }
+}
+
+.sb-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 1.25rem 0 1.6rem;
+}
+
+.sb-footer-copyright {
+    font-size: 0.82rem;
+    color: var(--sb-ink-muted);
+}
+
+.sb-footer a {
+    color: var(--sb-secondary);
+    text-decoration: none;
+}
+
+.sb-footer a:hover {
+    color: var(--sb-primary);
+}
+
+.sb-footer a.sb-social-btn {
+    color: var(--sb-primary);
+    background-color: var(--sb-primary-soft);
+}
+
+.sb-footer a.sb-social-btn:hover {
+    color: var(--sb-bg);
+    background-color: var(--sb-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Scroll Reveal Motion
+   -------------------------------------------------------------------------- */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s var(--sb-ease-out), transform 0.65s var(--sb-ease-out);
+}
+
+.reveal-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — Tablet (768px – 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .sb-section {
+        padding: var(--sb-section-py-tablet) 0;
+    }
+
+    .sb-menu-frame {
+        padding: 1.65rem;
+    }
+
+    .sb-page-hero {
+        min-height: 38vh;
+    }
+
+    .sb-page-hero-content {
+        padding: 3.5rem 0;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — Mobile (max-width: 767px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+    .sb-section {
+        padding: var(--sb-section-py-mobile) 0;
+    }
+
+    .sb-menu-frame {
+        padding: 1.35rem 1.2rem;
+    }
+
+    .sb-brand-logo {
+        height: 42px;
+    }
+
+    .sb-page-hero,
+    .sb-page-hero--tall {
+        min-height: 36vh;
+    }
+
+    .sb-page-hero-content {
+        padding: 3rem 0;
+    }
+
+    .sb-eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+    }
+
+    .sb-eyebrow::before,
+    .sb-eyebrow--center::after {
+        width: 16px;
+    }
+
+    .sb-footer-main {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .sb-footer-logo-img {
+        height: 88px;
+    }
+
+    .sb-footer-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+

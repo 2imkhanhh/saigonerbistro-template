@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Saigoner Bistro — Menu Page Styles
+   ========================================================================== */
+
+.sb-menu-sheet {
+    position: relative;
+    border-radius: var(--sb-radius-sm);
+    overflow: hidden;
+    background-color: #fff;
+    border: 1px solid var(--sb-hairline);
+    box-shadow: var(--sb-shadow-card);
+    cursor: zoom-in;
+    transition: transform var(--sb-duration-med) var(--sb-ease-out),
+                box-shadow var(--sb-duration-med) var(--sb-ease-out);
+}
+
+.sb-menu-sheet:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 50px rgba(42, 33, 30, 0.15);
+}
+
+.sb-menu-sheet img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.sb-tile-menu-gallery {
+    aspect-ratio: 4 / 3.6;
+}
+

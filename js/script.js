@@ -67,38 +67,129 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Sync up to 4 sliding-window dots for guest reviews carousel
-    const reviewCarousel = document.getElementById('sbReviewsCarousel');
-    if (reviewCarousel && window.bootstrap) {
-        const dotsWrap = reviewCarousel.querySelector('.sb-carousel-dots');
-        const dots = Array.from(reviewCarousel.querySelectorAll('.sb-carousel-dots button'));
-        const total = Number(dotsWrap?.getAttribute('data-total-slides') || dots.length);
-        const maxDots = dots.length;
+    // 4. Continuous horizontal center-mode guest reviews slider
+    const slider = document.getElementById('sbReviewsSlider');
+    const viewport = document.getElementById('sbReviewsViewport');
+    const track = document.getElementById('sbReviewsTrack');
 
-        const syncDots = (activeIndex) => {
-            const maxStart = Math.max(0, total - maxDots);
-            const windowStart = Math.min(Math.max(0, activeIndex - 2), maxStart);
+    if (slider && viewport && track) {
+        const originalSlides = Array.from(track.querySelectorAll('.sb-review-slide'));
+        const dots = Array.from(document.querySelectorAll('#sbReviewsDots button'));
+        const prevBtn = document.getElementById('sbReviewsPrev');
+        const nextBtn = document.getElementById('sbReviewsNext');
+        const total = originalSlides.length;
 
-            dots.forEach((btn, idx) => {
-                const targetSlide = windowStart + idx;
-                const isActive = targetSlide === activeIndex;
-                btn.setAttribute('data-target-slide', String(targetSlide));
-                btn.setAttribute('aria-label', `Anmeldelse ${targetSlide + 1}`);
-                btn.classList.toggle('active', isActive);
-                btn.setAttribute('aria-current', isActive ? 'true' : 'false');
+        if (total > 0) {
+            const cloneCount = total > 1 ? Math.min(2, total) : 0;
+
+            if (cloneCount > 0) {
+                const headClones = originalSlides.slice(0, cloneCount).map((el) => {
+                    const clone = el.cloneNode(true);
+                    clone.classList.remove('is-active');
+                    clone.setAttribute('aria-hidden', 'true');
+                    return clone;
+                });
+                const tailClones = originalSlides.slice(-cloneCount).map((el) => {
+                    const clone = el.cloneNode(true);
+                    clone.classList.remove('is-active');
+                    clone.setAttribute('aria-hidden', 'true');
+                    return clone;
+                });
+
+                tailClones.reverse().forEach((clone) => track.prepend(clone));
+                headClones.forEach((clone) => track.append(clone));
+            }
+
+            const allSlides = Array.from(track.querySelectorAll('.sb-review-slide'));
+            let currentPos = cloneCount;
+            let isAnimating = false;
+
+            const getRealIndex = (pos) => ((pos - cloneCount) % total + total) % total;
+
+            const positionTrack = (animate = true) => {
+                const activeSlide = allSlides[currentPos];
+                if (!activeSlide) return;
+
+                if (!animate) {
+                    track.classList.add('is-jumping');
+                } else {
+                    track.classList.remove('is-jumping');
+                }
+
+                const centerOffset = (viewport.clientWidth - activeSlide.offsetWidth) / 2;
+                const translateX = centerOffset - activeSlide.offsetLeft;
+                track.style.transform = `translate3d(${translateX}px, 0, 0)`;
+
+                allSlides.forEach((slide, idx) => {
+                    slide.classList.toggle('is-active', idx === currentPos);
+                });
+
+                const realIdx = getRealIndex(currentPos);
+                dots.forEach((dot, idx) => {
+                    const isActive = idx === realIdx;
+                    dot.classList.toggle('active', isActive);
+                    dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+                });
+
+                if (!animate) {
+                    void track.offsetWidth;
+                    track.classList.remove('is-jumping');
+                }
+            };
+
+            const goToPos = (nextPos) => {
+                if (isAnimating || total <= 1) return;
+                isAnimating = true;
+                currentPos = nextPos;
+                positionTrack(true);
+            };
+
+            track.addEventListener('transitionend', (e) => {
+                if (e.target !== track || e.propertyName !== 'transform') return;
+                isAnimating = false;
+
+                if (cloneCount > 0) {
+                    if (currentPos >= cloneCount + total) {
+                        currentPos -= total;
+                        positionTrack(false);
+                    } else if (currentPos < cloneCount) {
+                        currentPos += total;
+                        positionTrack(false);
+                    }
+                }
             });
-        };
 
-        dots.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const targetSlide = Number(btn.getAttribute('data-target-slide') || 0);
-                bootstrap.Carousel.getOrCreateInstance(reviewCarousel).to(targetSlide);
+            prevBtn?.addEventListener('click', () => goToPos(currentPos - 1));
+            nextBtn?.addEventListener('click', () => goToPos(currentPos + 1));
+
+            dots.forEach((dot) => {
+                dot.addEventListener('click', () => {
+                    const targetReal = Number(dot.getAttribute('data-slide-to') || 0);
+                    goToPos(cloneCount + targetReal);
+                });
             });
-        });
 
-        reviewCarousel.addEventListener('slide.bs.carousel', (e) => {
-            syncDots(e.to);
-        });
+            allSlides.forEach((slide, idx) => {
+                slide.addEventListener('click', () => {
+                    if (idx !== currentPos) goToPos(idx);
+                });
+            });
+
+            // Touch swipe support
+            let touchStartX = 0;
+            viewport.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            viewport.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 40) {
+                    goToPos(diff < 0 ? currentPos + 1 : currentPos - 1);
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', () => positionTrack(false), { passive: true });
+            requestAnimationFrame(() => positionTrack(false));
+        }
     }
 });
 

@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Saigoner Bistro — Contact Page Styles
+   ========================================================================== */
+
+.sb-contact-hero-inner {
+    max-width: 700px;
+}
+
+.sb-contact-portrait {
+    min-height: 320px;
+}
+
+.sb-hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.56rem 0;
+    border-bottom: 1px solid var(--sb-hairline);
+    font-size: 0.91rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sb-hours-list li:last-child {
+    border-bottom: 0;
+}
+
+.sb-kitchen-note {
+    background-color: var(--sb-tertiary);
+    border-radius: var(--sb-radius-sm);
+    padding: 0.7rem 0.85rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.sb-article-photo {
+    aspect-ratio: 4 / 5;
+}
+
+.sb-article-lead {
+    color: var(--sb-ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.72;
+    border-left: 2px solid var(--sb-gold);
+    padding-left: 1rem;
+}
+
+.sb-smiley-img {
+    height: 82px;
+    width: auto;
+    border-radius: 0.5rem;
+    display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — Tablet (768px – 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .sb-contact-portrait {
+        min-height: 360px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — Mobile (max-width: 767px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+    .sb-contact-portrait {
+        min-height: 280px;
+    }
+
+    .sb-kitchen-note {
+        white-space: normal;
+    }
+}
+

@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Saigoner Bistro — Take Away Page Styles
+   ========================================================================== */
+
+.sb-takeaway-hero-inner {
+    max-width: 100%;
+}
+
+.sb-step-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--sb-primary-soft);
+    color: var(--sb-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--sb-duration-fast) ease,
+                color var(--sb-duration-fast) ease,
+                transform var(--sb-duration-fast) var(--sb-ease-out);
+}
+
+.sb-card:hover .sb-step-icon {
+    background-color: var(--sb-primary);
+    color: var(--sb-bg);
+    transform: scale(1.05);
+}
+
+.sb-step-desc {
+    color: var(--sb-ink-muted);
+    font-size: 0.88rem;
+    line-height: 1.68;
+}
+
